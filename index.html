@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <title>Quakon Bug Tracker</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101411;
+      --panel: #171d19;
+      --panel-hover: #1c241e;
+      --border: #2a352d;
+      --text: #edf4ee;
+      --muted: #9ba99e;
+      --green: #9be15d;
+      --green-dark: #1e2c1a;
+      --red: #ff8b82;
+      --yellow: #f3cb70;
+      --blue: #8ebaff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -20%, #263a25 0, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(100% - 36px, 960px);
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #101411d9;
+    }
+
+    .topbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -.03em;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--green);
+      color: #15200f;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .github-link {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .github-link:hover { color: var(--text); }
+
+    main { padding: 52px 0 80px; }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+
+    .intro {
+      max-width: 590px;
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--green);
+      color: #15200f;
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .15s, filter .15s;
+    }
+
+    .button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .search:focus, select:focus {
+      outline: 2px solid #9be15d66;
+      border-color: var(--green);
+    }
+
+    select {
+      height: 44px;
+      padding: 0 34px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+      padding: 12px 14px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      border-bottom-color: var(--green);
+      color: var(--text);
+    }
+
+    .count {
+      margin-left: 5px;
+      color: #738076;
+      font-size: 12px;
+    }
+
+    #issues {
+      display: grid;
+      gap: 10px;
+      padding-top: 14px;
+    }
+
+    .issue {
+      padding: 17px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      text-decoration: none;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+
+    .issue:hover {
+      transform: translateY(-1px);
+      border-color: #46594a;
+      background: var(--panel-hover);
+    }
+
+    .issue-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.015em;
+    }
+
+    .issue-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .state {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-weight: 650;
+    }
+
+    .state.closed { color: var(--blue); }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .label {
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: #c4d0c7;
+      font-size: 12px;
+    }
+
+    .empty, .notice {
+      padding: 28px 18px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .notice { margin-top: 14px; }
+
+    .notice a { color: var(--green); }
+
+    .footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .footer a { color: var(--green); }
+
+    @media (max-width: 620px) {
+      main { padding-top: 34px; }
+      .hero { align-items: flex-start; flex-direction: column; }
+      .hero .button { width: 100%; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#" aria-label="Quakon Bug Tracker home">
+        <span class="mark" aria-hidden="true">Q</span>
+        <span>quakon <span style="color:var(--muted);font-weight:500">/ bug tracker</span></span>
+      </a>
+      <a class="github-link" id="repoLink" href="#" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Help make Quakon better</p>
+        <h1>Bug tracker</h1>
+        <p class="intro">See what’s being worked on, check for known issues, or report a bug you’ve found.</p>
+      </div>
+      <a class="button" id="reportLink" href="#" target="_blank" rel="noreferrer">＋ Report a bug</a>
+    </section>
+
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Search issues…" aria-label="Search issues">
+      <select id="sort" aria-label="Sort issues">
+        <option value="updated">Recently updated</option>
+        <option value="created">Recently reported</option>
+        <option value="comments">Most discussed</option>
+      </select>
+    </div>
+
+    <nav class="tabs" aria-label="Filter issues">
+      <button class="tab active" data-state="open">Open <span class="count" id="openCount"></span></button>
+      <button class="tab" data-state="closed">Closed</button>
+      <button class="tab" data-state="all">All</button>
+    </nav>
+
+    <section id="issues" aria-live="polite">
+      <div class="empty">Loading issues…</div>
+    </section>
+
+    <p class="footer">
+      Issues are hosted on <a id="footerRepo" href="#" target="_blank" rel="noreferrer">GitHub</a>.
+      Please don’t include passwords, private data, or security-sensitive details in a public report.
+    </p>
+  </main>
+
+  <script>
+    // Replace these with your GitHub account or organization and repository.
+    const OWNER = "exoduckspace";
+    const REPO = "quakonbrowser";
+
+    const API = `https://api.github.com/repos/${OWNER}/${REPO}/issues`;
+    const REPO_URL = `https://github.com/${OWNER}/${REPO}`;
+    const NEW_ISSUE_URL = `${REPO_URL}/issues/new`;
+
+    const issuesEl = document.querySelector("#issues");
+    const searchEl = document.querySelector("#search");
+    const sortEl = document.querySelector("#sort");
+    let issues = [];
+    let activeState = "open";
+
+    document.querySelector("#repoLink").href = REPO_URL;
+    document.querySelector("#footerRepo").href = REPO_URL;
+    document.querySelector("#reportLink").href = NEW_ISSUE_URL;
+
+    function escapeHTML(value = "") {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function relativeDate(dateString) {
+      const date = new Date(dateString);
+      const days = Math.max(0, Math.floor((Date.now() - date) / 86400000));
+      if (days === 0) return "today";
+      if (days === 1) return "yesterday";
+      if (days < 30) return `${days} days ago`;
+      return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    function render() {
+      const query = searchEl.value.trim().toLowerCase();
+      const sort = sortEl.value;
+
+      const visible = issues
+        .filter(issue => activeState === "all" || issue.state === activeState)
+        .filter(issue => {
+          const searchable = `${issue.title} ${issue.body || ""} ${(issue.labels || []).map(x => x.name).join(" ")}`.toLowerCase();
+          return searchable.includes(query);
+        })
+        .sort((a, b) => new Date(b[sort === "created" ? "created_at" : sort === "comments" ? "updated_at" : "updated_at"])
+          - new Date(a[sort === "created" ? "created_at" : "updated_at"]));
+
+      if (!visible.length) {
+        issuesEl.innerHTML = `<div class="empty">No issues found. Try another search or <a href="${NEW_ISSUE_URL}">report a bug</a>.</div>`;
+        return;
+      }
+
+      issuesEl.innerHTML = visible.map(issue => {
+        const closed = issue.state === "closed";
+        const labels = (issue.labels || []).slice(0, 4)
+          .map(label => `<span class="label">${escapeHTML(label.name)}</span>`).join("");
+
+        return `
+          <a class="issue" href="${escapeHTML(issue.html_url)}" target="_blank" rel="noreferrer">
+            <h2 class="issue-title">${escapeHTML(issue.title)}</h2>
+            <div class="issue-meta">
+              <span class="state ${closed ? "closed" : ""}">
+                <span class="dot"></span>${closed ? "Closed" : "Open"}
+              </span>
+              <span>#${issue.number}</span>
+              <span>·</span>
+              <span>${escapeHTML(issue.user?.login || "unknown")} reported ${relativeDate(issue.created_at)}</span>
+              ${issue.comments ? `<span>· ${issue.comments} comments</span>` : ""}
+              ${labels}
+            </div>
+          </a>`;
+      }).join("");
+    }
+
+    async function loadIssues() {
+      if (OWNER === "YOUR_GITHUB_OWNER" || REPO === "YOUR_REPOSITORY") {
+        issuesEl.innerHTML = `<div class="notice">Set <code>OWNER</code> and <code>REPO</code> in <code>index.html</code> to connect your GitHub repository.</div>`;
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API}?state=all&per_page=100&sort=updated&direction=desc`, {
+          headers: { "Accept": "application/vnd.github+json" }
+        });
+
+        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+
+        const data = await response.json();
+        // GitHub's Issues API also returns pull requests; exclude those.
+        issues = data.filter(item => !item.pull_request);
+        document.querySelector("#openCount").textContent =
+          issues.filter(issue => issue.state === "open").length;
+        render();
+      } catch (error) {
+        issuesEl.innerHTML = `<div class="notice">
+          Couldn’t load issues. Check that the repository is public and the GitHub API is available.
+          <br><a href="${REPO_URL}/issues">Open the issue list on GitHub ↗</a>
+        </div>`;
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector(".tab.active")?.classList.remove("active");
+        button.classList.add("active");
+        activeState = button.dataset.state;
+        render();
+      });
+    });
+
+    searchEl.addEventListener("input", render);
+    sortEl.addEventListener("change", render);
+    loadIssues();
+  </script>
+</body>
+</html>
